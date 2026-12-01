@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Change My Background</title>
+</head>
+
+<body>
+    <h1>Change My Background</h1>
+    <div id="colorBox" style="width:300px; height:200px; background-color:white; border:2px solid black;">
+    </div>
+    <button id="redBtn">Red</button>
+    <button id="blueBtn">Blue</button>
+    <button id="greenBtn">Green</button>
+    <button id="resetBtn">Reset</button>
+    <p id="message">Choose a color!</p>
+    <script>
+        const box=document.querySelector("#colorBox");
+        const buttons=document.querySelectorAll("button");
+        const message=document.querySelector("#message");
+
+        buttons.forEach(function(button) {
+            button.addEventListener("click", function(event) {
+
+                const clickedButton = event.target;
+                if (clickedButton.id === "redBtn") {
+                    box.style.backgroundColor = "red";
+                    message.textContent = "Red color selected";
+                }
+                else if (clickedButton.id === "blueBtn") {
+                    box.style.backgroundColor = "blue";
+                    message.textContent = "Blue color selected";
+                }
+                else if (clickedButton.id === "greenBtn") {
+                    box.style.backgroundColor = "green";
+                    message.textContent = "Green color selected";
+                }
+                else if (clickedButton.id === "resetBtn") {
+                    box.style.backgroundColor = "white";
+                    message.textContent = "Original color restored";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

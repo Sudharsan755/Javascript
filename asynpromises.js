@@ -417,5 +417,123 @@ async function displayPayment()
 }
 displayPayment();
 
+//async error handling
+function loginStudent()
+{
+  return new Promise((resolve,reject)=>
+                    {
+    let name="Arun";
+    if(name==="Arun")
+      {
+        resolve("Login successful");
+      }
+    else
+      {
+        reject("Invalid username");
+      }
+  });
+}
+async function displayLogin()
+{
+  try
+    {
+      let checking= await loginStudent();
+      console.log(checking);
+    }
+      catch(error)
+        {
+          console.log(error);
+        }
+  finally 
+    {
+      console.log("Login process completed");
+    }
+}
+displayLogin();
+//task 2 learning of asynchronous programming
+function getStudentMarks()
+{
+return new Promise((resolve,reject)=>{
+  let marks=85;
+  if(marks>=50)
+    {resolve("Studnet passed");
+    }
+  else
+    {
+      reject("student failed");
+      
+    }
+});}
+async function displayResult()
+{
 
+  try
+    {
+        let control=await getStudentMarks();
+console.log(control);
+    }
+  catch(error)
+    {
+      console.log(error);
+    }
+  finally
+    {
+      console.log("result checking completed");
+    }
+}
+displayResult();
+
+// checking
+function getStudentMarks1()
+{
+return new Promise((resolve,reject)=>{
+  let marks=85;
+  if(marks>=50)
+    {resolve("Studnet passed");
+    }
+  else
+    {
+      reject("student failed");
+      
+    }
+});}
+function displayResult1()
+{
+ let control1=getStudentMarks1();
+control1.then((result)=>{console.log(result);})
+  .catch((error)=>{ console.log(error);})
+.finally(()=>{console.log("result checking completed");});
+}
+displayResult1();
+
+// testing parallel eecution
+function getName() {
+  return new Promise(resolve => {
+    setTimeout(() => resolve("Arun"), 2000);
+  });
+}
+
+function getAge() {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(20), 2000);
+  });
+}
+
+async function outcome()
+{
+  let output=await Promise.all([getName(),getAge()]);
+  console.log(output);
+}
+outcome();
+
+//fetch api
+fetch("https://jsonplaceholder.typicode.com/users/1")
+.then((response)=>{
+ return response.json();
+})
+.then((data)=>{
+  console.log(data.name);
+  console.log(data.email);
+  console.log(data.username); 
+}    );
 

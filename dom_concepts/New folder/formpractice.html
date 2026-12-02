@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form Validation</title>
+    <style>
+    .error {
+        color: red;
+        font-size: 14px;
+        margin: 5px 0 0 0;
+    }
+</style>
+</head>
+<body>
+
+<center>
+    <h2>Form Validation</h2>
+
+    <form id="form1" method="POST" novalidate>
+
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name">
+            <p id="nameError" class="error"></p>
+            <br>
+        </div>
+
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+            <p id="emailError" class="error"></p>
+            <br>
+        </div>
+
+        <div>
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone">
+            <p id="phoneError" class="error"></p>
+            <br>
+        </div>
+
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+            <p id="passwordError" class="error"></p>
+            <br>
+        </div>
+
+        <div>
+            <label for="url">URL:</label>
+            <input type="url" id="url" name="resumeurl">
+            <p id="urlError" class="error"></p>
+            <br>
+        </div>
+
+        <div>
+            <label for="dob">DOB:</label>
+            <input type="date" id="dob" name="DOB">
+            <p id="dobError" class="error"></p>
+            <br>
+        </div>
+
+        <div>
+            <label>Gender:</label>
+
+            <input type="radio" id="male" name="gender" value="Male">
+            <label for="male">Male</label>
+
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+
+            <p id="genderError" class="error"></p>
+            <br><br>
+        </div>
+
+        <div>
+            <label for="Courses">Choose Course:</label>
+
+            <select id="Courses" name="Courses">
+                <option value="">-- Select Course --</option>
+                <option value="CSE">CSE</option>
+                <option value="MCA">MCA</option>
+                <option value="IT">IT</option>
+            </select>
+
+            <p id="courseError" class="error"></p>
+            <br><br>
+        </div>
+
+        <div>
+            <label for="message">About Yourself:</label>
+            <br>
+            <textarea id="message" name="message"
+                      rows="5" cols="30"
+                      placeholder="Write about yourself..."></textarea>
+
+            <p id="messageError" class="error"></p>
+            <br><br>
+        </div>
+
+        <div>
+            <label for="resume">Upload Resume:</label>
+
+            <input type="file" id="resume" name="resume"
+                   accept=".pdf,.doc,.docx">
+
+            <p id="fileError" class="error"></p>
+            <br><br>
+        </div>
+
+        <div>
+            <input type="checkbox" id="terms" name="terms">
+            <label for="terms">I agree to the terms and conditions</label>
+
+            <p id="termsError" class="error"></p>
+            <br><br>
+        </div>
+
+        <div>
+            <button id="submitbtn" type="submit">Submit</button>
+            <button id="resetbtn" type="reset">Reset</button>
+        </div>
+
+    </form>
+</center>
+
+<script src="formpracticejs.js"></script>
+</body>
+</html>

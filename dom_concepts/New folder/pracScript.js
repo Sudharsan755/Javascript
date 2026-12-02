@@ -46,3 +46,4 @@ message.textContent = "Document topic completed!";
 // Add paragraph to webpage
 document.body.append(message);
 
+

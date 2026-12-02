@@ -43,3 +43,35 @@ parent.addEventListener("click", function(event) {
   console.log(event.target);
   console.log(event.currentTarget);
 });
+//event listener
+
+let btn = document.getElementById("child");
+
+btn.addEventListener("dblclick",function()
+{
+    alert("double Button clicked");
+});
+
+
+let uname= document.getElementById("Username");
+let message= document.getElementById("data");
+uname.addEventListener("focus",function()
+{
+    message.textContent="enter u name";
+});
+uname.addEventListener("input",function()
+{
+    message.textContent="Typing: "+uname.value;
+});
+uname.addEventListener("blur",function()
+{
+    message.textContent="You left the username field";
+});
+
+document.addEventListener("keydown", (event) => {
+  console.log("Key pressed:", event.key);
+});
+
+document.addEventListener("keyup", (event) => {
+  console.log("Key released:", event.key);
+});

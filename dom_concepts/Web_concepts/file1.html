@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frames and Windows</title>
+</head>
+<body>
+
+    <h2>Main Webpage</h2>
+
+    <p>This is the parent window.</p>
+<button id="sendBtn">Send Message</button><br>
+<br>
+    <iframe
+        id="myFrame"
+        src="file2.html"
+        width="400"
+        height="180">
+    </iframe>
+     
+     
+    <script >
+        
+const iframe = document.getElementById("myFrame");
+console.log("Current window:", window.self);
+
+console.log("Top window:", window.top);
+
+console.log("Child frames:", window.frames);
+
+console.log("Iframe window:", iframe.contentWindow);
+//childfram data send
+
+const button = document.getElementById("sendBtn");
+
+
+button.addEventListener("click", function() {
+
+    iframe.contentWindow.postMessage(
+        "Hello! Message from parent webpage.",
+        window.location.origin
+    );
+});
+
+    </script>
+
+</body>
+</html>

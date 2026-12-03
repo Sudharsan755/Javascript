@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+        Onload and Onerror
+    </title>
+</head>
+<body>
+    <script>
+        function image_load()
+    {
+        alert("Image loaded");
+    }
+    function image_error()
+    {
+        alert("Image error");
+    }
+    
+    </script>
+    <img src="black-night.jpg" height=200px width=350px onload="image_load()" onerror="image_error()">
+
+
+</body>
+    
+</html>

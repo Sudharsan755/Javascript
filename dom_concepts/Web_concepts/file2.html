@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h3>Child Frame</h3>
+
+    <p>This page is displayed inside an iframe.</p>
+
+    <button onclick="showParent()">
+        Check Parent Window
+    </button>
+    <p id="message">Waiting for message...</p>
+    <p id="result"></p>
+
+    <script>
+        function showParent() {
+
+            if (window.parent !== window) {
+                document.getElementById("result").textContent =
+                "I am inside an iframe!";
+            }
+
+        }
+        window.addEventListener("message", function(event) {
+
+            // Check the sender's origin
+            if (event.origin !== window.location.origin) {
+                return;
+            }
+
+            document.getElementById("message").textContent =
+            event.data;
+        });
+    </script>
+
+</body>
+</html>

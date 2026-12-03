@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Selection and Range</title>
+</head>
+<body>
+
+    <h2>Selection and Range Practice</h2>
+    <p id="text">
+        JavaScript makes websites interactive.
+    </p>
+    <button id="selectBtn">Select Paragraph</button>
+    <button id="readBtn">Read Selected Text</button>
+
+    <p id="result"></p>
+
+    <script >
+        const paragraph = document.getElementById("text");
+        const selectBtn = document.getElementById("selectBtn");
+        const readBtn = document.getElementById("readBtn");
+        const result = document.getElementById("result");
+
+// Select paragraph contents
+        selectBtn.addEventListener("click", function() {
+            const range = document.createRange();
+            range.selectNodeContents(paragraph);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+        });
+
+// Read selected text
+        readBtn.addEventListener("click", function() {
+
+            const selectedText = window.getSelection().toString();
+            result.textContent = "Selected text: " + selectedText;
+        });
+
+    </script>
+
+</body>
+</html>

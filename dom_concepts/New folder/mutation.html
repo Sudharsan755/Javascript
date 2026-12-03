@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mutation Observer</title>
+</head>
+<body>
+
+    <h2>Mutation Observer Practice</h2>
+
+    <div id="container">
+        <p>Original content</p>
+    </div>
+
+    <button id="addBtn">Add New Element</button>
+
+    <script >
+        const container= document.getElementById("container");
+        const button= document.getElementById("addBtn");
+        //create observer
+
+        const observer= new MutationObserver(function(mutations)
+        {
+            console.log("A Dom change was detected");
+
+        });
+
+        //start observing
+        observer.observe(container,{childList:true});
+
+
+//add a new element
+        button.addEventListener("click",function(){
+            const newElement= document.createElement("p");
+            newElement.textContent="New element added";
+            container.appendChild(newElement);
+        });
+    </script>
+</body>
+</html>

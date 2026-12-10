@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Store Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Online Store</h1>
+        <p>Product Management Dashboard</p>
+    </header>
+
+    <main>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Total Products</h3>
+                <p id="totalProducts">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Available Products</h3>
+                <p id="availableProducts">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Unavailable Products</h3>
+                <p id="unavailableProducts">0</p>
+            </div>
+
+        </section>
+
+        <!-- product form -->
+        <section class="form-section">
+            <h2>Add New Product</h2>
+
+            <form id="productForm">
+
+                <input type="text" id="name"
+                placeholder="Product Name" required>
+
+                <input type="number" id="price"
+                placeholder="Price" required>
+
+                <input type="number" id="quantity"
+                placeholder="Quantity" required>
+
+                <input type="text" id="description"
+                placeholder="Description">
+
+                <label>
+                    <input type="checkbox" id="available" checked>
+                    Available
+                </label>
+
+                <button type="submit">Add Product</button>
+
+            </form>
+        </section>
+
+        <!-- Product table -->
+        <section class="products-section">
+
+            <h2>Product List</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Availability</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productTable">
+
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

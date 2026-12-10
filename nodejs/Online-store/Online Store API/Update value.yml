@@ -1,0 +1,26 @@
+info:
+  name: Update value
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: http://localhost:3000/products/18
+  body:
+    type: json
+    data: |-
+      {
+          "name": "Keyboard",
+          "price": 1200,
+          "quantity": 15,
+          "description": "Wireless keyboard",
+          "available": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

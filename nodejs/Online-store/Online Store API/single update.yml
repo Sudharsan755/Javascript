@@ -1,0 +1,22 @@
+info:
+  name: single update
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: http://localhost:3000/products/16
+  body:
+    type: json
+    data: |-
+      {
+          "price": 25000
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

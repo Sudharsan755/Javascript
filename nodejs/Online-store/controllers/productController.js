@@ -1,3 +1,5 @@
+const express = require('express');
+const router = express.Router();
 const Product=require('../models/Product');
 
 const getallproducts=async (req,res)=>
@@ -16,6 +18,6 @@ const getallproducts=async (req,res)=>
     }
 };
 
-module.exports={
-    getallproducts
-};
+//get all products
+router.get('/',getallproducts);
+module.exports= router;

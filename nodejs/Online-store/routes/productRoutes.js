@@ -1,5 +1,16 @@
-const express= require('express');
+const express = require('express');
 const router = express.Router();
-const {getallproducts}=require('../controllers/productController');
-router.get('/',getallproducts);
-module.exports=router;
+const Product = require('../models/Product');
+// GET all products
+router.get('/', async (req, res) => {
+    try {
+        const products = await Product.findAll();
+        res.status(200).json(products);
+    } catch (error) {
+        res.status(500).json({
+            message: 'Error fetching products',
+            error: error.message
+        });
+    }
+});
+module.exports = router;

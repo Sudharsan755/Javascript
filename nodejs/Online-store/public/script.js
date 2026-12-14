@@ -37,10 +37,12 @@ function displayProducts() {
             <td>₹${product.price}</td>
             <td>${product.quantity}</td>
             <td>${product.available ? 'Available' : 'Unavailable'}</td>
-            <td>Actions coming soon</td>
             <td>
     <button onclick="editProduct(${product.productid})">
         Edit
+    </button>
+            <button onclick="deleteProduct(${product.productid})">
+        Delete
     </button>
 </td>
         `;
@@ -65,8 +67,8 @@ function updateStatistics() {
 
     document.getElementById('unavailableProducts').textContent = unavailable;
 }
-// Load products when the page opens
-loadProducts();
+
+//add products
 
 const productForm = document.getElementById('productForm');
 
@@ -92,10 +94,16 @@ productForm.addEventListener('submit', async function(event) {
     };
 
     try {
+        const isEditing=editingProductId !== null;
+        const url = isEditing 
+        ? `/products/${editingProductId}`
+        : '/products';
+
+        const method= isEditing ? 'PUT' : 'POST';
 
         // Send POST request to backend
-        const response = await fetch('/products', {
-            method: 'POST',
+        const response = await fetch(url,{
+            method: method,
             headers: {
                 'Content-Type': 'application/json'
             },
@@ -108,13 +116,20 @@ productForm.addEventListener('submit', async function(event) {
             throw new Error(result.message || 'Product creation failed');
         }
 
-        alert('Product added successfully!');
+        alert(
+            isEditing
+            ? 'Product updated successfully!'
+            : 'Product added successfully!');
 
         // Clear form
         productForm.reset();
 
+        editingProductId=null;
+        document.getElementById('submitBtn').textContent='Add Product';
+        document.getElementById('formTitle').textContent='Add Product';
+        document.getElementById('cancelBtn').style.display='none';
         // Reload products from database
-        loadProducts();
+        await loadProducts();
 
     }
     catch(error) {
@@ -124,7 +139,9 @@ productForm.addEventListener('submit', async function(event) {
 
 });
 
-async function editProduct(id) {
+let editingProductId=null;
+
+function editProduct(id) {
 
     // Find the selected product
     const product = products.find(p => p.productid === id);
@@ -135,48 +152,67 @@ async function editProduct(id) {
     }
 
     // Get updated values from the user
-    const name = prompt('Enter product name:', product.name);
-    if (name === null) return;
 
-    const price = prompt('Enter price:', product.price);
-    if (price === null) return;
+    editingProductId=id;
+    document.getElementById('name').value=product.name;
+    document.getElementById('price').value=product.price;
+    document.getElementById('quantity').value=product.quantity;
+    document.getElementById('description').value=product.description;
+    document.getElementById('available').checked=product.available;
+    
+    //change form heading
 
-    const quantity = prompt('Enter quantity:', product.quantity);
-    if (quantity === null) return;
+    document.getElementById('formTitle').textContent='Edit Product';
+    //change button text
+    document.getElementById('submitBtn').textContent='Update Product';
+    //show cancel button
+    document.getElementById('cancelBtn').style.display='inline-block';
 
-    const description = prompt('Enter description:', product.description);
-    if (description === null) return;
+    document.getElementById('productForm').scrollIntoView({behavior:'smooth'});
+}
 
-    const available = confirm('Is this product available?');
 
-    // Prepare complete product data
-    const updatedProduct = {
-        name,
-        price: Number(price),
-        quantity: Number(quantity),
-        description,
-        available
-    };
+// cancel edit
+
+document.getElementById('cancelBtn').addEventListener('click',function(){
+    productForm.reset();
+    editingProductId = null;
+    document.getElementById('formTitle').textContent='Add Product';
+    document.getElementById('submitBtn').textContent='Add Product';
+    document.getElementById('cancelBtn').style.display='none';
+
+});
+
+//delete in site
+
+
+async function deleteProduct(id) {
+
+    // Ask confirmation before deleting
+    const confirmDelete = confirm(
+        'Are you sure you want to delete this product?'
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
 
     try {
+
         const response = await fetch(`/products/${id}`, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(updatedProduct)
+            method: 'DELETE'
         });
 
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(result.message || 'Update failed');
+            throw new Error(result.message || 'Delete failed');
         }
 
-        alert('Product updated successfully!');
+        alert('Product deleted successfully!');
 
-        // Refresh the product table
-        loadProducts();
+        // Refresh product list and statistics
+        await loadProducts();
 
     }
     catch(error) {
@@ -185,5 +221,5 @@ async function editProduct(id) {
     }
 }
 
-
-
+// Load products when the page opens
+loadProducts();

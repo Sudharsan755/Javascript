@@ -34,10 +34,10 @@
             </div>
 
         </section>
-
-        <!-- product form -->
+        <!-- Product Form -->
         <section class="form-section">
-            <h2>Add New Product</h2>
+
+            <h2 id="formTitle">Add New Product</h2>
 
             <form id="productForm">
 
@@ -58,11 +58,17 @@
                     Available
                 </label>
 
-                <button type="submit">Add Product</button>
+                <button type="submit" id="submitBtn">
+                    Add Product
+                </button>
+
+                <button type="button" id="cancelBtn" style="display:none;">
+                    Cancel Edit
+                </button>
 
             </form>
-        </section>
 
+        </section>
         <!-- Product table -->
         <section class="products-section">
 

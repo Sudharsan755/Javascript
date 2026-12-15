@@ -2,7 +2,9 @@ const path=require('path');
 const sequelize=require('./config/database');
 const Product=require('./models/Product');
 const express= require('express');
-
+const errorHandler=require('./middleware/errorhandler');
+const authRoutes = require('./routes/authRoutes');
+const User =require('./models/User');
 //connecting routes here
 
 const productRoutes = require('./routes/productRoutes');
@@ -15,6 +17,8 @@ app.use(express.json());
 //to connect with the frontend we use the below script
 app.use(express.static(path.join(__dirname,'public')));
 app.use('/products',productRoutes);
+app.use('/auth', authRoutes);
+app.use(errorHandler);
 
 //test route
 //we dont use sice index.html will be started
@@ -65,33 +69,10 @@ app.get('/products/:id',async(req,res)=>
 });
 
 
-//post api
-app.post('/products',async(req,res)=>{
-    try
-    {
-        const {name,price,quantity,
-        description, available}=req.body;
-        const product= await Product.create({
-            name,price,quantity,description,
-            available });
-        res.status(201).json({
-            message:'Product created successfully',
-            product:product
-        });
-    }
-    catch(error)
-    {
-        res.status(500).json({
-            message:'Error creating product',
-            error:error.message
-        });
-    }
-});
-
 // PUT - Update product
 
 
-app.put('/products/:id', async (req, res) => {
+/*app.put('/products/:id', async (req, res) => {
     try {
         const id = req.params.id;
 
@@ -123,37 +104,8 @@ app.put('/products/:id', async (req, res) => {
             error: error.message
         });
     }
-});
+});*/
 
-
-//change only one data is patch
-
-
-app.patch('/products/:id',async(req,res)=>
-{
-    try{
-        const id=req.params.id;
-        const product=await Product.findByPk(id);
-        if(!product)
-        {
-            return res.status(404).json({
-                message:'Product not found'
-            });
-        }
-        await product.update(req.body);
-        res.status(200).json({
-            message:'Product partially updated successfully',
-            product:product
-        });
-    }
-    catch(error)
-    {
-        res.status(500).json({
-            message:'Error updating product',
-            error: error.message
-        });
-    }
-});
         //delete api 
 app.delete('/products/:id',async (req,res)=>{
     try{
@@ -183,8 +135,8 @@ async function startServer()
     try {
         await sequelize.authenticate();//checks database connection
         console.log('Database connected successfully');
-        /*await sequelize.sync();
-        console.log('Models synchronized and product table created successfully');*/
+        await sequelize.sync();
+        console.log('Models synchronized and product table created successfully');
 
         //start server
 

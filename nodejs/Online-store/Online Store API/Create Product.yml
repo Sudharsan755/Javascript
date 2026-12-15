@@ -10,10 +10,10 @@ http:
     type: json
     data: |-
       {
-          "name": "Blutooth Mouse",
-          "price": 200,
-          "quantity": 5,
-          "description": "Wireless mouse",
+          "name": "type c Pendrive 64 gb",
+          "price": 20,
+          "quantity": 50,
+          "description": "normal",
           "available": true
       }
   auth: inherit

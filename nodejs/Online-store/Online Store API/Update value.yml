@@ -5,15 +5,15 @@ info:
 
 http:
   method: PUT
-  url: http://localhost:3000/products/18
+  url: http://localhost:3000/products/23
   body:
     type: json
     data: |-
       {
-          "name": "Keyboard",
-          "price": 1200,
-          "quantity": 15,
-          "description": "Wireless keyboard",
+          "name": "i phone",
+          "price": 100000,
+          "quantity": 203,
+          "description": "expensive phone to buy",
           "available": true
       }
   auth: inherit

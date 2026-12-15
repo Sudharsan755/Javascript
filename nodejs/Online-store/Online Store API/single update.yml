@@ -5,12 +5,13 @@ info:
 
 http:
   method: PATCH
-  url: http://localhost:3000/products/16
+  url: http://localhost:3000/products/23
   body:
     type: json
     data: |-
       {
-          "price": 25000
+          "price": 85599,
+        "quantity": 20
       }
   auth: inherit
 

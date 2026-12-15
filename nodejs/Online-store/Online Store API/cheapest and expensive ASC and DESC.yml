@@ -1,0 +1,27 @@
+info:
+  name: cheapest and expensive ASC and DESC
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: http://localhost:3000/products/sort?by=price&direction=ASC
+  params:
+    - name: by
+      value: price
+      type: query
+    - name: direction
+      value: ASC
+      type: query
+    - name: direction
+      value: DESC
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

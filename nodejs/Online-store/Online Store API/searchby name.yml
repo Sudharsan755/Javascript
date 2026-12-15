@@ -1,0 +1,24 @@
+info:
+  name: searchby name
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: http://localhost:3000/products/search?name=mouse
+  params:
+    - name: name
+      value: mouse
+      type: query
+    - name: name
+      value: mobile
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

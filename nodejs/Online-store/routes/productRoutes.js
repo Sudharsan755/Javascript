@@ -1,18 +1,21 @@
 const express = require('express');
 const router = express.Router();
-
+const auth = require('../middleware/auth');
+const isAdmin = require('../middleware/isAdmin');
 const {
-    getallproducts,searchProducts,
-    filterProducts,sortProducts,
-    getPaginatedProducts,updateProduct,
-    createProduct,replaceProduct}=require('../controllers/productController');
-router.get('/search',searchProducts);
-router.get('/',getallproducts);
-router.get('/sort',sortProducts);
-router.get('/filter',filterProducts);
-router.get('/paginate',getPaginatedProducts);
-router.patch('/:id',updateProduct);
-router.post('/',createProduct);
-router.put('/:id', replaceProduct);
+    getallproducts,
+    updateProduct,
+    createProduct,
+    getProductById,
+    deleteProduct
+} = require('../controllers/productController');
 
-module.exports=router;
+router.get('/', getallproducts);
+router.get('/:id', getProductById);
+//here only admin can do crud operation
+router.post('/', auth, isAdmin, createProduct);
+router.put('/:id', auth, isAdmin, updateProduct);
+router.patch('/:id', auth, isAdmin, updateProduct);
+router.delete('/:id', auth, isAdmin, deleteProduct);
+
+module.exports = router;

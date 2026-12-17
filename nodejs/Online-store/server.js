@@ -1,24 +1,63 @@
-const path=require('path');
-const sequelize=require('./config/database');
-const Product=require('./models/Product');
-const express= require('express');
-const errorHandler=require('./middleware/errorhandler');
+const path = require('path');
+const express = require('express');
+require('dotenv').config();
+
+const sequelize = require('./config/database');
+const errorHandler = require('./middleware/errorHandler');
+
+//  Import routes
 const authRoutes = require('./routes/authRoutes');
-const User =require('./models/User');
-//connecting routes here
-
 const productRoutes = require('./routes/productRoutes');
-//this only
+const orderRoutes = require('./routes/orderRoutes');
 
-const app=express();
+//Load all models and associations
+require('./models');
 
-//middleware to read JSON request data
+//Create Express application
+const app = express();
+
+// Middleware to read JSON request data
 app.use(express.json());
-//to connect with the frontend we use the below script
-app.use(express.static(path.join(__dirname,'public')));
-app.use('/products',productRoutes);
+
+ //Serve frontend files
+app.use(express.static(path.join(__dirname, 'public')));
+
+//Connect API routes
 app.use('/auth', authRoutes);
+app.use('/products', productRoutes);
+app.use('/orders', orderRoutes);
+
+app.use((req, res, next) => {
+    res.status(404).json({
+        message: 'Route not found'
+    });
+});
+
 app.use(errorHandler);
+
+async function startServer() {
+    try {
+        // Check database connection
+        await sequelize.authenticate();
+        console.log('Database connected successfully');
+
+        // Create missing database tables
+        await sequelize.sync();
+        console.log('All models synchronized successfully');
+
+        //const PORT =process.env.PORT || 3000;
+        app.listen(3000, () => {
+            console.log('Server running at http://localhost:3000');
+        });
+
+    } catch (error) {
+        console.error('Server startup failed:', error.message);
+        process.exit(1);
+    }
+}
+
+startServer();
+
 
 //test route
 //we dont use sice index.html will be started
@@ -44,33 +83,6 @@ app.use(errorHandler);
 });*/
 
 //get by id through api
-
-app.get('/products/:id',async(req,res)=>
-{
-    try
-    {
-        const id= req.params.id;
-        const product= await Product.findByPk(id);
-        if(!product)
-        {
-            return res.status(404).json({
-                message:'Product not found'
-            });
-        }
-        res.status(200).json(product);
-    }
-    catch(error)
-    {
-        res.status(500).json({
-            message:'Error fetching product',
-            error:error.message
-        });
-    }
-});
-
-
-// PUT - Update product
-
 
 /*app.put('/products/:id', async (req, res) => {
     try {
@@ -105,50 +117,3 @@ app.get('/products/:id',async(req,res)=>
         });
     }
 });*/
-
-        //delete api 
-app.delete('/products/:id',async (req,res)=>{
-    try{
-        const id=req.params.id;
-        const product=await Product.findByPk(id);
-        if(!product)
-        {
-            return res.status(404).json({
-                message:'Product not found'
-            });
-        }
-        await product.destroy();
-        res.status(200).json({
-            message:'Product deleted successfully'
-        });
-    }
-    catch(error)
-    {
-        res.status(500).json({
-            message:'Error deleting product',
-            error:error.message
-        });
-    }
-});
-async function startServer()
-{
-    try {
-        await sequelize.authenticate();//checks database connection
-        console.log('Database connected successfully');
-        await sequelize.sync();
-        console.log('Models synchronized and product table created successfully');
-
-        //start server
-
-
-        app.listen(3000, () => {
-            console.log('Server running at http://localhost:3000');
-        });
-
-        console.log('After app.listen');
-    }
-    catch(error){
-        console.log('Error:',error.message);
-    }
-}
-startServer();

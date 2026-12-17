@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Online Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-box { max-width: 380px; margin: 60px auto; background: #fff;
+                    padding: 25px; border-radius: 8px;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .auth-box input, .auth-box button { width: 100%; padding: 10px;
+                    margin-bottom: 12px; box-sizing: border-box; }
+        #msg { font-weight: bold; color: #c0392b; }
+        #toggle { cursor: pointer; color: #2980b9; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Online Store</h1>
+        <p>Please login to continue</p>
+    </header>
+
+    <div class="auth-box">
+        <h2 id="title">Login</h2>
+        <form id="authForm">
+            <input type="text" id="name" placeholder="Name" style="display:none;">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit" id="submitBtn">Login</button>
+        </form>
+        <p id="msg"></p>
+        <p id="toggle">New user? Create an account</p>
+    </div>
+
+    <script>
+        let isRegister = false;
+
+        const nameInput = document.getElementById('name');
+        const msg = document.getElementById('msg');
+
+        document.getElementById('toggle').addEventListener('click', () => {
+            isRegister = !isRegister;
+            nameInput.style.display = isRegister ? 'block' : 'none';
+            nameInput.required = isRegister;
+            document.getElementById('title').textContent = isRegister ? 'Register' : 'Login';
+            document.getElementById('submitBtn').textContent = isRegister ? 'Register' : 'Login';
+            document.getElementById('toggle').textContent =
+                isRegister ? 'Already have an account? Login' : 'New user? Create an account';
+            msg.textContent = '';
+        });
+
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const body = {
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value
+            };
+            if (isRegister) body.name = nameInput.value;
+
+            const url = isRegister ? '/auth/register' : '/auth/login';
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const data = await response.json();
+
+            if (!response.ok) {
+                msg.textContent = data.message;
+                return;
+            }
+
+            if (isRegister) {
+                msg.style.color = 'green';
+                msg.textContent = 'Registered! Now login.';
+                document.getElementById('toggle').click();   // switch to login mode
+                return;
+            }
+
+            // login success: remember who this is
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('role', data.user.role);
+            localStorage.setItem('name', data.user.name);
+
+            window.location.href = data.user.role === 'admin' ? 'index.html' : 'store.html';
+        });
+    </script>
+</body>
+</html>

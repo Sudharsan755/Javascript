@@ -11,91 +11,118 @@
 
     <header>
         <h1>Online Store</h1>
-        <p>Product Management Dashboard</p>
+        <p>
+            Admin Dashboard |
+            <a href="#" onclick="logout()" class="nav-btn" style="color:white;">Logout</a>
+        </p>
     </header>
-
     <main>
-
+        <!-- Dashboard Statistics -->
         <section class="dashboard">
-
             <div class="card">
                 <h3>Total Products</h3>
                 <p id="totalProducts">0</p>
             </div>
-
             <div class="card">
                 <h3>Available Products</h3>
                 <p id="availableProducts">0</p>
             </div>
-
             <div class="card">
                 <h3>Unavailable Products</h3>
                 <p id="unavailableProducts">0</p>
             </div>
+            <div class="card">
+                <h3>Total Orders</h3>
+                <p id="totalOrders">0</p>
+            </div>
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <p id="totalRevenue">₹0.00</p>
+            </div>
 
         </section>
-        <!-- Product Form -->
+
+        <!-- Add / Edit Product Form -->
         <section class="form-section">
-
             <h2 id="formTitle">Add New Product</h2>
-
             <form id="productForm">
-
-                <input type="text" id="name"
-                placeholder="Product Name" required>
-
-                <input type="number" id="price"
-                placeholder="Price" required>
-
-                <input type="number" id="quantity"
-                placeholder="Quantity" required>
-
-                <input type="text" id="description"
-                placeholder="Description">
-
+                <input
+                type="text"
+                id="name"
+                placeholder="Product Name"
+                required
+                >
+                <input
+                type="number"
+                id="price"
+                placeholder="Price"
+                min="0.01"
+                step="0.01"
+                required
+                >
+                <input
+                type="number"
+                id="quantity"
+                placeholder="Quantity"
+                min="0"
+                step="1"
+                required
+                >
+                <input
+                type="text"
+                id="description"
+                placeholder="Description"
+                >
                 <label>
                     <input type="checkbox" id="available" checked>
                     Available
                 </label>
-
                 <button type="submit" id="submitBtn">
                     Add Product
                 </button>
+                <button
+                type="button"
+                id="cancelBtn"
+                style="display:none;"
+                >
+                Cancel Edit
+            </button>
+        </form>
+    </section>
 
-                <button type="button" id="cancelBtn" style="display:none;">
-                    Cancel Edit
-                </button>
+    <!-- Product List -->
+    <section class="products-section">
+        <h2>Product List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Availability</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+        </table>
 
-            </form>
+<!-- Admin Product Pagination -->
+<div class="pagination">
+    <button type="button" id="prevProductBtn" disabled>
+        Previous
+    </button>
 
-        </section>
-        <!-- Product table -->
-        <section class="products-section">
+    <span id="adminPageInfo">Page 1 of 1</span>
 
-            <h2>Product List</h2>
+    <button type="button" id="nextProductBtn" disabled>
+        Next
+    </button>
+</div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Availability</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-
-                <tbody id="productTable">
-
-                </tbody>
-            </table>
-
-        </section>
-
-    </main>
-
-    <script src="script.js"></script>
-
+</section>
+</main>
+<script src="auth.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

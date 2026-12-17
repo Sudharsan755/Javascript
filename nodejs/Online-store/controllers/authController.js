@@ -1,26 +1,31 @@
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+
 // Register a new user
 const registerUser = async (req, res) => {
     try {
-        const { name, email, password } = req.body;
+        let { name, email, password } = req.body;
 
-        // Check required fields
+        // 1. Check required fields
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: 'Name, email and password are required'
             });
         }
 
-        // Check password length
+        // 2. Remove extra spaces and convert email to lowercase
+        name = name.trim();
+        email = email.trim().toLowerCase();
+
+        // 3. Check password length
         if (password.length < 6) {
             return res.status(400).json({
                 message: 'Password must contain at least 6 characters'
             });
         }
 
-        // Check whether email already exists
+        // 4. Check whether email already exists
         const existingUser = await User.findOne({
             where: { email }
         });
@@ -31,18 +36,19 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // Hash the password
+        // 5. Hash the password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Save user in database
+        // 6. Save user in database
         const user = await User.create({
             name,
             email,
             password: hashedPassword,
             role: 'user'
         });
-        // Send successful response
-        res.status(201).json({
+
+        // 7. Send successful response
+        return res.status(201).json({
             message: 'User registered successfully',
             user: {
                 userId: user.userId,
@@ -51,21 +57,25 @@ const registerUser = async (req, res) => {
                 role: user.role
             }
         });
+
     } catch (error) {
 
+        // Handle duplicate email error
         if (error.name === 'SequelizeUniqueConstraintError') {
             return res.status(409).json({
                 message: 'Email already registered'
             });
         }
 
-        res.status(500).json({
-            message: 'Registration failed',
-            error: error.message
+        console.error('Registration error:', error);
+
+        return res.status(500).json({
+            message: 'Registration failed'
         });
     }
 };
 
+// Login an existing user
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -77,9 +87,12 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // 2. Find user using email
+        // 2. Convert email to lowercase
+        const normalizedEmail = email.trim().toLowerCase();
+
+        // 3. Find user using email
         const user = await User.findOne({
-            where: { email }
+            where: { email: normalizedEmail }
         });
 
         if (!user) {
@@ -88,7 +101,7 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // 3. Compare entered password with stored hash
+        // 4. Compare entered password with stored hash
         const isPasswordValid = await bcrypt.compare(
             password,
             user.password
@@ -100,7 +113,12 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // 4. Generate JWT token
+        // 5. Check JWT secret
+        if (!process.env.JWT_SECRET) {
+            throw new Error('JWT_SECRET is missing');
+        }
+
+        // 6. Generate JWT token
         const token = jwt.sign(
             {
                 userId: user.userId,
@@ -110,10 +128,10 @@ const loginUser = async (req, res) => {
             { expiresIn: '1h' }
         );
 
-        // 5. Send token to client
-        res.status(200).json({
+        // 7. Send successful response
+        return res.status(200).json({
             message: 'Login successful',
-            token: token,
+            token,
             user: {
                 userId: user.userId,
                 name: user.name,
@@ -123,11 +141,15 @@ const loginUser = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({
-            message: 'Login failed',
-            error: error.message
+        console.error('Login error:', error);
+
+        return res.status(500).json({
+            message: 'Login failed'
         });
     }
 };
 
-module.exports = { registerUser,loginUser };
+module.exports = {
+    registerUser,
+    loginUser
+};
